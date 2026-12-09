@@ -654,15 +654,51 @@ document.getElementById("btnBackup").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
+function prepareImportedGroups(imported, existing) {
+  const usedIds = new Set(existing.map(g => String(g.id)));
+  return normalizeGroups(imported).map(g => {
+    let id = g.id;
+    while (!id || usedIds.has(id)) {
+      id = makeId();
+    }
+    usedIds.add(id);
+    return { ...g, id };
+  });
+}
+
 const dlg = document.getElementById("importDlg");
-document.getElementById("btnImport").onclick = () => { document.getElementById("importText").value = ""; dlg.showModal(); };
+const importTextEl = document.getElementById("importText");
+const importFileInput = document.getElementById("importFileInput");
+const importFileNameEl = document.getElementById("importFileName");
+
+document.getElementById("btnImport").onclick = () => {
+  importTextEl.value = "";
+  importFileNameEl.textContent = "";
+  importFileInput.value = "";
+  dlg.showModal();
+};
+document.getElementById("importPickFile").onclick = () => importFileInput.click();
+importFileInput.addEventListener("change", async () => {
+  const file = importFileInput.files && importFileInput.files[0];
+  if (!file) return;
+  try {
+    importTextEl.value = await file.text();
+    importFileNameEl.textContent = `已读取：${file.name}`;
+  } catch (err) {
+    toast("读取文件失败：" + (err?.message || "请重试"));
+  } finally {
+    importFileInput.value = "";
+  }
+});
 document.getElementById("importCancel").onclick = () => dlg.close();
 document.getElementById("importSubmit").onclick = async () => {
-  const parsed = parseImportText(document.getElementById("importText").value);
+  const parsed = parseImportText(importTextEl.value);
   if (parsed.mode === "groups") {
-    if (await save([...parsed.groups, ...allGroups])) {
+    const prepared = prepareImportedGroups(parsed.groups, allGroups);
+    if (!prepared.length) { toast("备份文件中没有可导入的分组"); return; }
+    if (await save([...prepared, ...allGroups])) {
       dlg.close();
-      toast(`已导入 ${parsed.groups.length} 个分组`);
+      toast(`已导入 ${prepared.length} 个分组`);
     }
     return;
   }
