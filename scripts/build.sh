@@ -24,6 +24,7 @@ python3 -c 'import json, sys; json.load(open(sys.argv[1]))' "$WEB_DIR/manifest.j
 if command -v node >/dev/null 2>&1; then
   node --check "$WEB_DIR/background.js"
   node --check "$WEB_DIR/onetab.js"
+  node --check "$WEB_DIR/popup.js"
 fi
 
 echo "==> 2. 同步 web/ 到 Xcode Extension Resources"

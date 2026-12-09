@@ -23,6 +23,9 @@
 		D922539430C964F800D8DCBB /* onetab.html in Resources */ = {isa = PBXBuildFile; fileRef = D922538E30C964F800D8DCBB /* onetab.html */; };
 		D922539530C964F800D8DCBB /* icons in Resources */ = {isa = PBXBuildFile; fileRef = D922538F30C964F800D8DCBB /* icons */; };
 		D922539630C964F800D8DCBB /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = D922539030C964F800D8DCBB /* manifest.json */; };
+		D922539A30C964F800D8DCBB /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = D922539730C964F800D8DCBB /* popup.html */; };
+		D922539B30C964F800D8DCBB /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = D922539830C964F800D8DCBB /* popup.css */; };
+		D922539C30C964F800D8DCBB /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = D922539930C964F800D8DCBB /* popup.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,6 +70,9 @@
 		D922538E30C964F800D8DCBB /* onetab.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = onetab.html; path = ../../../web/onetab.html; sourceTree = "<group>"; };
 		D922538F30C964F800D8DCBB /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../web/icons; sourceTree = "<group>"; };
 		D922539030C964F800D8DCBB /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../web/manifest.json; sourceTree = "<group>"; };
+		D922539730C964F800D8DCBB /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = ../../../web/popup.html; sourceTree = "<group>"; };
+		D922539830C964F800D8DCBB /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = popup.css; path = ../../../web/popup.css; sourceTree = "<group>"; };
+		D922539930C964F800D8DCBB /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = ../../../web/popup.js; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -144,6 +150,9 @@
 				D922538E30C964F800D8DCBB /* onetab.html */,
 				D922538F30C964F800D8DCBB /* icons */,
 				D922539030C964F800D8DCBB /* manifest.json */,
+				D922539730C964F800D8DCBB /* popup.html */,
+				D922539830C964F800D8DCBB /* popup.css */,
+				D922539930C964F800D8DCBB /* popup.js */,
 			);
 			name = Resources;
 			path = "OneTab Local Extension";
@@ -245,6 +254,9 @@
 				D922539530C964F800D8DCBB /* icons in Resources */,
 				D922539630C964F800D8DCBB /* manifest.json in Resources */,
 				D922539430C964F800D8DCBB /* onetab.html in Resources */,
+				D922539A30C964F800D8DCBB /* popup.html in Resources */,
+				D922539B30C964F800D8DCBB /* popup.css in Resources */,
+				D922539C30C964F800D8DCBB /* popup.js in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */

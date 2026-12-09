@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OneTab Local</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="pop-head">
+      <div class="pop-title">
+        <img class="pop-logo" src="icons/icon-32.png" alt="" width="16" height="16" />
+        <span>OneTab Local</span>
+      </div>
+      <span class="pop-stat" id="popStat">加载中...</span>
+    </header>
+
+    <button class="pop-primary" id="btnOpen" type="button">
+      <span class="left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+        <span>打开 OneTab 页面</span>
+      </span>
+      <kbd>⌥⇧O</kbd>
+    </button>
+
+    <div class="pop-group-label">收纳标签页</div>
+
+    <button class="pop-item" id="btnWindow" data-mode="window" type="button">
+      <span class="left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+          <path d="M8 12h8M12 8v8"/>
+        </svg>
+        <span>收纳当前窗口全部</span>
+      </span>
+      <span class="meta" id="countWindow">0</span>
+    </button>
+
+    <button class="pop-item" id="btnCurrent" data-mode="current" type="button">
+      <span class="left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/>
+        </svg>
+        <span>仅收纳当前标签页</span>
+      </span>
+      <span class="meta" id="metaCurrent">⌥⇧S</span>
+    </button>
+
+    <button class="pop-item" id="btnOthers" data-mode="others" type="button">
+      <span class="left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="5" width="7" height="14" rx="1.5"/>
+          <rect x="14" y="5" width="7" height="14" rx="1.5" stroke-dasharray="2.5 2"/>
+        </svg>
+        <span>收纳除当前外的其他标签</span>
+      </span>
+      <span class="meta" id="countOthers">0</span>
+    </button>
+
+    <button class="pop-item" id="btnRight" data-mode="right" type="button">
+      <span class="left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M5 12h14m-5-5 5 5-5 5"/>
+        </svg>
+        <span>收纳右侧标签页</span>
+      </span>
+      <span class="meta" id="countRight">0</span>
+    </button>
+
+    <div class="pop-sep"></div>
+
+    <button class="pop-item" id="btnAll" data-mode="all" type="button">
+      <span class="left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="7" width="14" height="12" rx="2"/>
+          <path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>
+        </svg>
+        <span>收纳所有窗口</span>
+      </span>
+      <span class="meta" id="countAll">0</span>
+    </button>
+
+    <div class="pop-feedback" id="popFeedback" role="status" aria-live="polite"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
