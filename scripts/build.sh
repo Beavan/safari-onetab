@@ -25,6 +25,8 @@ if command -v node >/dev/null 2>&1; then
   node --check "$WEB_DIR/background.js"
   node --check "$WEB_DIR/onetab.js"
   node --check "$WEB_DIR/popup.js"
+  echo "==> 1.5 运行自动化回归测试"
+  node "$ROOT_DIR/tests/run-tests.js"
 fi
 
 echo "==> 2. 同步 web/ 到 Xcode Extension Resources"

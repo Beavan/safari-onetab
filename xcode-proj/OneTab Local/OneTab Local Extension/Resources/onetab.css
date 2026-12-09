@@ -110,6 +110,8 @@ li.tab:hover .tab-handle { opacity: .85; }
   padding: 0 5px; line-height: 1; opacity: .55; flex-shrink: 0;
 }
 .tab-del:hover { color: var(--danger); opacity: 1; }
+.tab-del.is-locked { opacity: .22; cursor: not-allowed; }
+.tab-del.is-locked:hover { color: var(--muted); opacity: .35; }
 .tab-edit {
   border: none; background: transparent; color: var(--muted); font-size: 12px;
   padding: 2px 7px; border-radius: 5px; opacity: 0; flex-shrink: 0;

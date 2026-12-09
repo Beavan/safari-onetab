@@ -16,6 +16,10 @@ safari-onetab/
 │   ├── onetab.css          # 自适应浅色/深色主题样式
 │   ├── onetab.js           # 搜索、恢复、锁定、命名、导入/导出逻辑
 │   └── icons/              # 扩展图标（16–512px）
+├── tests/                  # 零依赖 Node 自动化回归测试套件
+│   ├── run-tests.js        # 工程完整性与回归测试入口
+│   ├── background.test.js  # 收纳模式、右键菜单、快捷键与存储测试
+│   └── onetab.test.js      # 分组、删除、锁定、拖拽、改名、导入与配额回归测试
 ├── xcode-proj/             # macOS Safari Web Extension Xcode 容器工程
 └── scripts/
     └── build.sh            # 一键同步源码、编译、安装并清理重复注册
@@ -30,7 +34,7 @@ safari-onetab/
 ```
 
 脚本会自动完成：
-1. 校验 `manifest.json` 和 JS 语法
+1. 校验 `manifest.json` 和 JS 语法，并运行 `node tests/run-tests.js` 全量回归测试
 2. 将 `web/` 同步覆盖到 Xcode Extension `Resources/`
 3. 使用 Xcode 自动签名（Apple Development）编译 Release 版
 4. 覆盖安装到 `~/Applications/OneTab Local.app` 并清理 `build-out/`，避免 Safari 出现重复扩展项

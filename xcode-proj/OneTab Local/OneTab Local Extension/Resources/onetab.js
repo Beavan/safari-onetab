@@ -95,6 +95,21 @@ async function load() {
   }
 }
 
+async function safeLocalSet(key, value) {
+  try {
+    await api.storage.local.set({ [key]: value });
+  } catch (err) {
+    // Workaround for Safari WebKit storage.local.set() false "Exceeded storage quota" when shrinking a key
+    const msg = String(err?.message || err || "");
+    if (/quota/i.test(msg) && api.storage.local.remove) {
+      await api.storage.local.remove(key);
+      await api.storage.local.set({ [key]: value });
+      return;
+    }
+    throw err;
+  }
+}
+
 async function saveSettings(nextSettings) {
   const normalized = normalizeSettings(nextSettings);
   let bgErr = null;
@@ -112,7 +127,7 @@ async function saveSettings(nextSettings) {
   }
 
   try {
-    await api.storage.local.set({ [SETTINGS_KEY]: normalized });
+    await safeLocalSet(SETTINGS_KEY, normalized);
     settings = normalized;
     syncSettingsUI();
     return true;
@@ -141,7 +156,7 @@ async function save(groups) {
   }
 
   try {
-    await api.storage.local.set({ [STORAGE_KEY]: normalized });
+    await safeLocalSet(STORAGE_KEY, normalized);
     allGroups = normalized;
     render();
     return true;
@@ -205,6 +220,7 @@ function deleteTabAt(groups, gid, tIdx) {
   const gIdx = next.findIndex(g => String(g.id) === String(gid));
   if (gIdx === -1) return null;
   const group = next[gIdx];
+  if (group.locked) return null;
   if (!Number.isInteger(tIdx) || tIdx < 0 || tIdx >= (group.tabs || []).length) return null;
 
   group.tabs.splice(tIdx, 1);
@@ -253,6 +269,9 @@ function moveTab(groups, { srcGid, srcIdx, dstGid, insertIdx }) {
     return { groups: next, movedCrossGroup: false };
   }
 
+  if (srcGroup.locked) {
+    return { blockedLocked: true };
+  }
   const [moved] = srcGroup.tabs.splice(srcIdx, 1);
   dstGroup.tabs.splice(clampedInsert, 0, moved);
   if (srcGroup.tabs.length === 0 && !shouldKeepEmptyGroup(srcGroup)) {
@@ -303,7 +322,7 @@ function render() {
           ${g._tabs.map(t => `
             <li class="tab" data-idx="${t._idx}" draggable="true">
               <span class="tab-handle" title="拖动排序或移至其他分组" aria-hidden="true">⋮⋮</span>
-              <button type="button" class="tab-del" title="移除" data-act="del-tab" draggable="false">&times;</button>
+              <button type="button" class="tab-del${g.locked ? " is-locked" : ""}" title="${g.locked ? "分组已锁定，解锁后可移除" : "移除"}" data-act="del-tab" draggable="false">&times;</button>
               <a class="tab-link" href="${esc(t.url)}" data-act="open-tab" draggable="false">
                 <span class="tab-title">${esc(t.title || t.url)}</span>
                 <span class="tab-host">${esc(hostOf(t.url))}</span>
@@ -487,6 +506,10 @@ listEl.addEventListener("drop", async e => {
     insertIdx: target.insertIdx
   });
   if (!result) return;
+  if (result.blockedLocked) {
+    toast("该分组已锁定，请先点击「解锁」后再移出标签页");
+    return;
+  }
 
   const ok = await save(result.groups);
   if (ok && result.movedCrossGroup) {
@@ -551,6 +574,10 @@ listEl.addEventListener("click", async e => {
     } else if (act === "del-tab") {
       e.preventDefault();
       e.stopPropagation();
+      if (group.locked) {
+        toast("该分组已锁定，请先点击「解锁」后再移除标签页");
+        return;
+      }
       const prev = cloneGroups(allGroups);
       const tIdx = Number(target.closest(".tab").dataset.idx);
       const next = deleteTabAt(allGroups, gid, tIdx);
@@ -718,11 +745,11 @@ document.getElementById("importSubmit").onclick = async () => {
 
 api.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
-  if (changes[STORAGE_KEY]) {
+  if (changes[STORAGE_KEY] && Array.isArray(changes[STORAGE_KEY].newValue)) {
     allGroups = normalizeGroups(changes[STORAGE_KEY].newValue);
     render();
   }
-  if (changes[SETTINGS_KEY]) {
+  if (changes[SETTINGS_KEY] && changes[SETTINGS_KEY].newValue && typeof changes[SETTINGS_KEY].newValue === "object") {
     settings = normalizeSettings(changes[SETTINGS_KEY].newValue);
     syncSettingsUI();
   }

@@ -37,8 +37,23 @@ async function loadGroups() {
   return Array.isArray(data[STORAGE_KEY]) ? data[STORAGE_KEY] : [];
 }
 
+async function safeStorageSet(key, value) {
+  try {
+    await api.storage.local.set({ [key]: value });
+  } catch (err) {
+    // Workaround for Safari WebKit storage.local.set() false "Exceeded storage quota" when shrinking a key
+    const msg = String(err?.message || err || "");
+    if (/quota/i.test(msg) && api.storage.local.remove) {
+      await api.storage.local.remove(key);
+      await api.storage.local.set({ [key]: value });
+      return;
+    }
+    throw err;
+  }
+}
+
 async function saveGroups(groups) {
-  await api.storage.local.set({ [STORAGE_KEY]: groups });
+  await safeStorageSet(STORAGE_KEY, groups);
 }
 
 function isCollectableTab(tab, onetabUrl) {
@@ -398,7 +413,7 @@ if (api.runtime?.onMessage) {
       if (!msg.settings || typeof msg.settings !== "object") {
         return Promise.resolve({ ok: false, error: "invalid settings" });
       }
-      return api.storage.local.set({ [SETTINGS_KEY]: msg.settings }).then(() => ({ ok: true }));
+      return safeStorageSet(SETTINGS_KEY, msg.settings).then(() => ({ ok: true }));
     }
     if (msg.type === "collect") {
       return collectTabs({
