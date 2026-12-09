@@ -387,6 +387,12 @@ if (api.runtime?.onMessage) {
     if (msg.type === "get-popup-state") {
       return getPopupState();
     }
+    if (msg.type === "save-groups") {
+      if (!Array.isArray(msg.groups)) {
+        return Promise.resolve({ ok: false, error: "invalid groups" });
+      }
+      return saveGroups(msg.groups).then(() => ({ ok: true }));
+    }
     if (msg.type === "collect") {
       return collectTabs({
         mode: msg.mode || (msg.allWindows ? "all" : "window"),

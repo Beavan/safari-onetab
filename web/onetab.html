@@ -14,11 +14,12 @@
         <span class="stats" id="stats">加载中...</span>
       </div>
       <div class="toolbar">
-        <button class="primary" id="btnCollect">收纳当前窗口</button>
-        <button id="btnCollectAll">收纳所有窗口</button>
-        <button id="btnImport">导入链接</button>
-        <button id="btnExport">复制 Markdown</button>
-        <button id="btnBackup">导出备份</button>
+        <button class="primary" id="btnCollect" type="button">收纳当前窗口</button>
+        <button id="btnCollectAll" type="button">收纳所有窗口</button>
+        <button id="btnNewGroup" type="button">新建分组</button>
+        <button id="btnImport" type="button">导入链接</button>
+        <button id="btnExport" type="button">复制 Markdown</button>
+        <button id="btnBackup" type="button">导出备份</button>
       </div>
     </header>
     <div class="search-row">
@@ -28,13 +29,25 @@
   </div>
 
   <dialog id="importDlg">
-    <h3 style="margin:0 0 10px">批量导入链接</h3>
+    <h3 class="dlg-title">批量导入链接</h3>
     <textarea id="importText" rows="8" placeholder="每行一个 URL（也支持 Markdown 链接、URL | 标题，或直接粘贴导出的 JSON 备份）"></textarea>
     <div class="dlg-actions">
-      <button id="importCancel">取消</button>
-      <button class="primary" id="importSubmit">导入</button>
+      <button id="importCancel" type="button">取消</button>
+      <button class="primary" id="importSubmit" type="button">导入</button>
     </div>
   </dialog>
+
+  <dialog id="groupDlg">
+    <form id="groupForm">
+      <h3 class="dlg-title" id="groupDlgTitle">新建分组</h3>
+      <input type="text" id="groupNameInput" placeholder="输入分组名称（例如：工作、待读资料）" autocomplete="off" />
+      <div class="dlg-actions">
+        <button id="groupCancel" type="button">取消</button>
+        <button class="primary" id="groupSubmit" type="submit">确定</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast"></div>
   <script src="onetab.js"></script>
 </body>
