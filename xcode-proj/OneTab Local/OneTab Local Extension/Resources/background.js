@@ -98,6 +98,15 @@ async function resolveActiveContext(windowId = null, tab = null) {
   return { activeTab, windowId: targetWindowId };
 }
 
+async function ensureTabPinned(tab) {
+  if (!tab || tab.pinned || tab.id == null) return tab;
+  try {
+    return (await api.tabs.update(tab.id, { pinned: true })) || tab;
+  } catch {
+    return tab;
+  }
+}
+
 async function openOrFocusOneTab(windowId = null) {
   const onetabUrl = getOneTabUrl();
   const query = windowId != null ? { windowId } : { currentWindow: true };
@@ -105,14 +114,22 @@ async function openOrFocusOneTab(windowId = null) {
   const found = existing.find(t => (t.url || "").startsWith(onetabUrl));
   if (found) {
     await api.tabs.update(found.id, { active: true });
+    await ensureTabPinned(found);
     if (found.windowId != null && api.windows?.update) {
       try { await api.windows.update(found.windowId, { focused: true }); } catch {}
     }
     return found;
   }
-  const createOpts = { url: onetabUrl, active: true };
-  if (windowId != null) createOpts.windowId = windowId;
-  return api.tabs.create(createOpts);
+  const baseOpts = { url: onetabUrl, active: true };
+  if (windowId != null) baseOpts.windowId = windowId;
+  let created;
+  try {
+    created = await api.tabs.create({ ...baseOpts, pinned: true });
+  } catch {
+    created = await api.tabs.create(baseOpts);
+  }
+  await ensureTabPinned(created);
+  return created;
 }
 
 async function collectTabs({

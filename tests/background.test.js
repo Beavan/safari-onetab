@@ -11,7 +11,8 @@ function createBackgroundHarness(root, {
   initialTabs = [],
   initialGroups = [],
   failActionContext = false,
-  simulateSafariShrinkQuotaBug = false
+  simulateSafariShrinkQuotaBug = false,
+  rejectPinnedInCreate = false
 } = {}) {
   const bgCode = fs.readFileSync(path.join(root, "web/background.js"), "utf8");
   let tabs = initialTabs.map(t => ({ ...t }));
@@ -74,6 +75,9 @@ function createBackgroundHarness(root, {
         return true;
       }),
       create: async opts => {
+        if (rejectPinnedInCreate && opts.pinned) {
+          throw new Error("pinned unsupported in tabs.create");
+        }
         const winId = opts.windowId ?? 1;
         const winTabs = tabs.filter(t => t.windowId === winId);
         const nt = {
@@ -81,13 +85,13 @@ function createBackgroundHarness(root, {
           windowId: winId,
           index: winTabs.length,
           active: Boolean(opts.active),
-          pinned: false,
+          pinned: Boolean(opts.pinned),
           url: opts.url,
           title: "OneTab Local"
         };
         if (nt.active) tabs.forEach(t => { if (t.windowId === winId) t.active = false; });
         tabs.push(nt);
-        events.push({ op: "tabs.create", url: opts.url, windowId: winId });
+        events.push({ op: "tabs.create", url: opts.url, windowId: winId, pinned: nt.pinned });
         return nt;
       },
       update: async (id, opts) => {
@@ -95,6 +99,9 @@ function createBackgroundHarness(root, {
         if (t && opts.active) {
           tabs.forEach(x => { if (x.windowId === t.windowId) x.active = false; });
           t.active = true;
+        }
+        if (t && typeof opts.pinned === "boolean") {
+          t.pinned = opts.pinned;
         }
         events.push({ op: "tabs.update", id, opts });
         return t;
@@ -152,15 +159,38 @@ module.exports = async function runBackgroundTests(test, root) {
     assert.ok(menus.every(m => !m.contexts.includes("action")));
   });
 
-  await test("open-onetab opens page without closing tabs and reuses existing tab", async () => {
+  await test("open-onetab opens pinned OneTab tab without closing tabs and reuses existing tab", async () => {
     const h = createBackgroundHarness(root, {
       initialTabs: [{ id: 1, windowId: 1, index: 0, active: true, pinned: false, url: "https://a.com", title: "A" }]
     });
     await h.sendMessage({ type: "open-onetab", windowId: 1 });
     assert.strictEqual(h.getTabs().length, 2);
     assert.strictEqual(h.getGroups().length, 0);
+    const oneTab = h.getTabs().find(t => t.url.includes("onetab.html"));
+    assert.strictEqual(oneTab.pinned, true, "OneTab tab should be pinned automatically");
     await h.sendMessage({ type: "open-onetab", windowId: 1 });
     assert.strictEqual(h.getTabs().length, 2);
+  });
+
+  await test("open-onetab pins tab via tabs.update fallback if tabs.create rejects pinned, and pins unpinned existing tab", async () => {
+    const h1 = createBackgroundHarness(root, {
+      initialTabs: [{ id: 1, windowId: 1, index: 0, active: true, pinned: false, url: "https://a.com", title: "A" }],
+      rejectPinnedInCreate: true
+    });
+    await h1.sendMessage({ type: "open-onetab", windowId: 1 });
+    const created = h1.getTabs().find(t => t.url.includes("onetab.html"));
+    assert.strictEqual(created.pinned, true);
+
+    const h2 = createBackgroundHarness(root, {
+      initialTabs: [
+        { id: 1, windowId: 1, index: 0, active: true, pinned: false, url: "https://a.com", title: "A" },
+        { id: 2, windowId: 1, index: 1, active: false, pinned: false, url: "safari-web-extension://TEST-ID/onetab.html", title: "OneTab Local" }
+      ]
+    });
+    await h2.sendMessage({ type: "open-onetab", windowId: 1 });
+    const existing = h2.getTabs().find(t => t.id === 2);
+    assert.strictEqual(existing.pinned, true);
+    assert.strictEqual(existing.active, true);
   });
 
   await test("collect current silently closes active tab when other tabs remain", async () => {

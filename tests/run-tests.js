@@ -47,6 +47,15 @@ async function runProjectChecks() {
     }
   });
 
+  await test("onetab.html declares favicon icon links that exist under web/", () => {
+    const html = fs.readFileSync(path.join(WEB_DIR, "onetab.html"), "utf8");
+    const matches = [...html.matchAll(/<link[^>]+rel="icon"[^>]+href="([^"]+)"/g)];
+    assert.ok(matches.length > 0, "onetab.html must declare a favicon link for pinned tab display");
+    for (const m of matches) {
+      assert.ok(fs.existsSync(path.join(WEB_DIR, m[1])), `Favicon asset missing: ${m[1]}`);
+    }
+  });
+
   await test("repository contains no hardcoded Team ID or personal path in project.pbxproj", () => {
     const pbx = fs.readFileSync(PBXPROJ, "utf8");
     const teamMatches = pbx.match(/DEVELOPMENT_TEAM\s*=\s*[^;]+;/g) || [];
