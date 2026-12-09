@@ -24,6 +24,11 @@
     </header>
     <div class="search-row">
       <input type="search" id="search" placeholder="搜索已收纳的标签页标题、网址或分组名..." />
+      <label class="keep-toggle" title="开启后，点击打开单个标签页或恢复全部时仍保留列表记录">
+        <input type="checkbox" id="optKeepOnOpen" />
+        <span class="keep-switch" aria-hidden="true"></span>
+        <span>打开后保留</span>
+      </label>
     </div>
     <main id="list"></main>
   </div>

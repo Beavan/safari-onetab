@@ -1,8 +1,9 @@
 const api = globalThis.browser || globalThis.chrome;
 const STORAGE_KEY = "onetab_groups_v1";
+const SETTINGS_KEY = "onetab_settings_v1";
 let allGroups = [];
-let pendingDeleteGid = null;
-let pendingDeleteTimer = null;
+let settings = { keepOnOpen: false };
+let undoSnapshot = null;
 
 function makeId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -30,12 +31,29 @@ function fmtTime(ms) {
 }
 
 let toastTimer;
-function toast(msg) {
+function toast(msg, { undoGroups = null } = {}) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
+  undoSnapshot = undoGroups ? cloneGroups(undoGroups) : null;
+  if (undoSnapshot) {
+    el.innerHTML = `<span>${esc(msg)}</span><button type="button" class="toast-undo" id="toastUndoBtn">撤销</button>`;
+    document.getElementById("toastUndoBtn").addEventListener("click", async () => {
+      const snapshot = undoSnapshot;
+      undoSnapshot = null;
+      el.classList.remove("show");
+      clearTimeout(toastTimer);
+      if (snapshot && await save(snapshot)) {
+        toast("已撤销删除");
+      }
+    }, { once: true });
+  } else {
+    el.textContent = msg;
+  }
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+    undoSnapshot = null;
+  }, undoSnapshot ? 6000 : 2600);
 }
 
 function shouldKeepEmptyGroup(group) {
@@ -53,14 +71,56 @@ function normalizeGroups(groups) {
   }));
 }
 
+function normalizeSettings(raw) {
+  return {
+    keepOnOpen: Boolean(raw && raw.keepOnOpen)
+  };
+}
+
+function syncSettingsUI() {
+  const el = document.getElementById("optKeepOnOpen");
+  if (el) el.checked = Boolean(settings.keepOnOpen);
+}
+
 async function load() {
   try {
-    const data = await api.storage.local.get(STORAGE_KEY);
+    const data = await api.storage.local.get([STORAGE_KEY, SETTINGS_KEY]);
     allGroups = normalizeGroups(data[STORAGE_KEY]);
+    settings = normalizeSettings(data[SETTINGS_KEY]);
+    syncSettingsUI();
     render();
   } catch (err) {
     console.error("[OneTab Local] load failed:", err);
     toast("读取数据失败：" + (err?.message || "请重新打开 OneTab 页面"));
+  }
+}
+
+async function saveSettings(nextSettings) {
+  const normalized = normalizeSettings(nextSettings);
+  let bgErr = null;
+  try {
+    if (api.runtime?.sendMessage) {
+      const res = await api.runtime.sendMessage({ type: "save-settings", settings: normalized });
+      if (res && res.ok) {
+        settings = normalized;
+        syncSettingsUI();
+        return true;
+      }
+    }
+  } catch (err) {
+    bgErr = err;
+  }
+
+  try {
+    await api.storage.local.set({ [SETTINGS_KEY]: normalized });
+    settings = normalized;
+    syncSettingsUI();
+    return true;
+  } catch (err) {
+    console.error("[OneTab Local] saveSettings failed:", bgErr, err);
+    syncSettingsUI();
+    toast("保存设置失败：" + (err?.message || bgErr?.message || "请重试"));
+    return false;
   }
 }
 
@@ -162,6 +222,18 @@ function deleteGroupById(groups, gid) {
   return next;
 }
 
+function renameTabAt(groups, gid, tIdx, newTitle) {
+  const next = cloneGroups(groups);
+  const gIdx = next.findIndex(g => String(g.id) === String(gid));
+  if (gIdx === -1) return null;
+  const group = next[gIdx];
+  if (!Number.isInteger(tIdx) || tIdx < 0 || tIdx >= (group.tabs || []).length) return null;
+
+  const trimmed = (newTitle || "").trim();
+  group.tabs[tIdx].title = trimmed || group.tabs[tIdx].url;
+  return next;
+}
+
 function moveTab(groups, { srcGid, srcIdx, dstGid, insertIdx }) {
   const next = cloneGroups(groups);
   const srcGroupIdx = next.findIndex(g => String(g.id) === String(srcGid));
@@ -190,9 +262,6 @@ function moveTab(groups, { srcGid, srcIdx, dstGid, insertIdx }) {
 }
 
 function render() {
-  clearTimeout(pendingDeleteTimer);
-  pendingDeleteTimer = null;
-  pendingDeleteGid = null;
   const q = document.getElementById("search").value.trim().toLowerCase();
   const totalTabs = allGroups.reduce((a, g) => a + (g.tabs || []).length, 0);
   document.getElementById("stats").textContent = `${totalTabs} 个标签页 · ${allGroups.length} 组`;
@@ -239,6 +308,7 @@ function render() {
                 <span class="tab-title">${esc(t.title || t.url)}</span>
                 <span class="tab-host">${esc(hostOf(t.url))}</span>
               </a>
+              <button type="button" class="tab-edit" title="重命名标签页" data-act="rename-tab" draggable="false">改名</button>
             </li>
           `).join("")}
         </ul>
@@ -287,29 +357,6 @@ groupDlg.addEventListener("close", () => {
 });
 
 const listEl = document.getElementById("list");
-
-function clearPendingDelete() {
-  clearTimeout(pendingDeleteTimer);
-  pendingDeleteTimer = null;
-  if (!pendingDeleteGid) return;
-  const prevGid = pendingDeleteGid;
-  pendingDeleteGid = null;
-  const prevBtn = Array.from(listEl.querySelectorAll('section.group button[data-act="del-group"]'))
-    .find(b => b.closest(".group")?.dataset.gid === prevGid);
-  if (prevBtn) {
-    prevBtn.classList.remove("danger-solid");
-    prevBtn.classList.add("danger");
-    prevBtn.textContent = prevBtn.dataset.origLabel || "删除全部";
-  }
-}
-
-document.addEventListener("click", e => {
-  if (!pendingDeleteGid) return;
-  const el = eventEl(e);
-  if (!el?.closest('button[data-act="del-group"]')) {
-    clearPendingDelete();
-  }
-});
 let dragState = null;
 let dropInfo = null;
 let dragDisabledTab = null;
@@ -324,10 +371,10 @@ function eventEl(e) {
   return e.target instanceof Element ? e.target : e.target?.parentElement || null;
 }
 
-// Prevent tiny trackpad movement on the delete button from turning click into drag
+// Prevent tiny trackpad movement on row action buttons from turning click into drag
 listEl.addEventListener("pointerdown", e => {
   const el = eventEl(e);
-  if (el?.closest(".tab-del")) {
+  if (el?.closest(".tab-del, .tab-edit")) {
     const tabEl = el.closest("li.tab");
     if (tabEl) {
       tabEl.draggable = false;
@@ -345,7 +392,7 @@ window.addEventListener("pointerup", () => {
 
 listEl.addEventListener("dragstart", e => {
   const el = eventEl(e);
-  if (!el || el.closest(".tab-del")) {
+  if (!el || el.closest(".tab-del, .tab-edit")) {
     e.preventDefault();
     return;
   }
@@ -456,6 +503,13 @@ listEl.addEventListener("dragend", () => {
 
 document.getElementById("search").addEventListener("input", render);
 
+document.getElementById("optKeepOnOpen").addEventListener("change", async e => {
+  const enabled = Boolean(e.target.checked);
+  if (await saveSettings({ ...settings, keepOnOpen: enabled })) {
+    toast(enabled ? "已开启：打开标签页后保留记录" : "已关闭：打开标签页后自动移除");
+  }
+});
+
 listEl.addEventListener("click", async e => {
   try {
     const el = eventEl(e);
@@ -472,26 +526,43 @@ listEl.addEventListener("click", async e => {
       const tIdx = Number(target.closest(".tab").dataset.idx);
       const tab = group.tabs[tIdx];
       if (!tab) return;
-      const keepInList = e.metaKey || e.ctrlKey || group.locked;
+      const keepInList = settings.keepOnOpen || e.metaKey || e.ctrlKey || group.locked;
       await api.tabs.create({ url: tab.url, active: !(e.metaKey || e.ctrlKey) });
       if (!keepInList) {
         const next = deleteTabAt(allGroups, gid, tIdx);
         if (next) await save(next);
       }
-    } else if (act === "del-tab") {
+    } else if (act === "rename-tab") {
       e.preventDefault();
       e.stopPropagation();
       const tIdx = Number(target.closest(".tab").dataset.idx);
+      const tab = group.tabs[tIdx];
+      if (!tab) return;
+      const name = await openNameDialog({
+        title: "重命名标签页",
+        initialValue: tab.title || tab.url,
+        placeholder: "输入标签页标题（留空恢复为网址）"
+      });
+      if (name === null) return;
+      const next = renameTabAt(allGroups, gid, tIdx, name);
+      if (next && await save(next)) {
+        toast("已重命名标签页");
+      }
+    } else if (act === "del-tab") {
+      e.preventDefault();
+      e.stopPropagation();
+      const prev = cloneGroups(allGroups);
+      const tIdx = Number(target.closest(".tab").dataset.idx);
       const next = deleteTabAt(allGroups, gid, tIdx);
       if (next && await save(next)) {
-        toast("已移除标签页");
+        toast("已移除标签页", { undoGroups: prev });
       }
     } else if (act === "restore") {
       const urls = group.tabs.map(t => t.url);
       for (const url of urls) {
         await api.tabs.create({ url, active: false });
       }
-      if (!group.locked) {
+      if (!group.locked && !settings.keepOnOpen) {
         const next = shouldKeepEmptyGroup(group)
           ? cloneGroups(allGroups).map(g => (String(g.id) === String(gid) ? { ...g, tabs: [] } : g))
           : deleteGroupById(allGroups, gid);
@@ -515,22 +586,15 @@ listEl.addEventListener("click", async e => {
     } else if (act === "del-group") {
       e.preventDefault();
       e.stopPropagation();
-      const needsConfirm = group.locked || group.tabs.length > 1;
-      if (needsConfirm && pendingDeleteGid !== String(gid)) {
-        clearPendingDelete();
-        pendingDeleteGid = String(gid);
-        target.dataset.origLabel = target.textContent;
-        target.classList.remove("danger");
-        target.classList.add("danger-solid");
-        target.textContent = group.locked ? "确认删除已锁定组" : "确认删除";
-        pendingDeleteTimer = setTimeout(clearPendingDelete, 4000);
-        toast("再次点击「确认删除」即可删除该分组");
+      if (group.locked) {
+        toast("该分组已锁定，请先点击「解锁」后再删除");
         return;
       }
-      clearPendingDelete();
+      const prev = cloneGroups(allGroups);
+      const tabCount = group.tabs.length;
       const next = deleteGroupById(allGroups, gid);
       if (next && await save(next)) {
-        toast("已删除分组");
+        toast(tabCount > 0 ? `已删除分组（${tabCount} 个标签页）` : "已删除空分组", { undoGroups: prev });
       }
     }
   } catch (err) {
@@ -617,9 +681,14 @@ document.getElementById("importSubmit").onclick = async () => {
 };
 
 api.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && changes[STORAGE_KEY]) {
+  if (area !== "local") return;
+  if (changes[STORAGE_KEY]) {
     allGroups = normalizeGroups(changes[STORAGE_KEY].newValue);
     render();
+  }
+  if (changes[SETTINGS_KEY]) {
+    settings = normalizeSettings(changes[SETTINGS_KEY].newValue);
+    syncSettingsUI();
   }
 });
 

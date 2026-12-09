@@ -1,5 +1,6 @@
 const api = globalThis.browser || globalThis.chrome;
 const STORAGE_KEY = "onetab_groups_v1";
+const SETTINGS_KEY = "onetab_settings_v1";
 
 const SKIP_PREFIXES = [
   "favorites://",
@@ -392,6 +393,12 @@ if (api.runtime?.onMessage) {
         return Promise.resolve({ ok: false, error: "invalid groups" });
       }
       return saveGroups(msg.groups).then(() => ({ ok: true }));
+    }
+    if (msg.type === "save-settings") {
+      if (!msg.settings || typeof msg.settings !== "object") {
+        return Promise.resolve({ ok: false, error: "invalid settings" });
+      }
+      return api.storage.local.set({ [SETTINGS_KEY]: msg.settings }).then(() => ({ ok: true }));
     }
     if (msg.type === "collect") {
       return collectTabs({
