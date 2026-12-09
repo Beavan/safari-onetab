@@ -1,0 +1,20 @@
+# Build & DerivedData
+build-out/
+DerivedData/
+*.xcarchive
+*.app
+*.appex
+
+# Xcode user-specific state
+**/xcuserdata/
+*.xcuserstate
+*.moved-aside
+
+# Local signing config (never commit personal Team ID)
+.signing.local
+*.local.xcconfig
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride

@@ -1,0 +1,601 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D922536230C964F700D8DCBB /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D922536130C964F700D8DCBB /* AppDelegate.swift */; };
+		D922536630C964F700D8DCBB /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = D922536430C964F700D8DCBB /* Main.html */; };
+		D922536830C964F700D8DCBB /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = D922536730C964F700D8DCBB /* Icon.png */; };
+		D922536A30C964F700D8DCBB /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = D922536930C964F700D8DCBB /* Style.css */; };
+		D922536C30C964F700D8DCBB /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = D922536B30C964F700D8DCBB /* Script.js */; };
+		D922536E30C964F700D8DCBB /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D922536D30C964F700D8DCBB /* ViewController.swift */; };
+		D922537130C964F700D8DCBB /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D922536F30C964F700D8DCBB /* Main.storyboard */; };
+		D922537330C964F700D8DCBB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D922537230C964F700D8DCBB /* Assets.xcassets */; };
+		D922537A30C964F800D8DCBB /* OneTab Local Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D922537930C964F800D8DCBB /* OneTab Local Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D922537F30C964F800D8DCBB /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D922537E30C964F800D8DCBB /* SafariWebExtensionHandler.swift */; };
+		D922539130C964F800D8DCBB /* onetab.js in Resources */ = {isa = PBXBuildFile; fileRef = D922538B30C964F800D8DCBB /* onetab.js */; };
+		D922539230C964F800D8DCBB /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = D922538C30C964F800D8DCBB /* background.js */; };
+		D922539330C964F800D8DCBB /* onetab.css in Resources */ = {isa = PBXBuildFile; fileRef = D922538D30C964F800D8DCBB /* onetab.css */; };
+		D922539430C964F800D8DCBB /* onetab.html in Resources */ = {isa = PBXBuildFile; fileRef = D922538E30C964F800D8DCBB /* onetab.html */; };
+		D922539530C964F800D8DCBB /* icons in Resources */ = {isa = PBXBuildFile; fileRef = D922538F30C964F800D8DCBB /* icons */; };
+		D922539630C964F800D8DCBB /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = D922539030C964F800D8DCBB /* manifest.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D922537B30C964F800D8DCBB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D922535630C964F700D8DCBB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D922537830C964F800D8DCBB;
+			remoteInfo = "OneTab Local Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D922538630C964F800D8DCBB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				D922537A30C964F800D8DCBB /* OneTab Local Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		D922535E30C964F700D8DCBB /* OneTab Local.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneTab Local.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D922536130C964F700D8DCBB /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D922536530C964F700D8DCBB /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		D922536730C964F700D8DCBB /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		D922536930C964F700D8DCBB /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		D922536B30C964F700D8DCBB /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		D922536D30C964F700D8DCBB /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		D922537030C964F700D8DCBB /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		D922537230C964F700D8DCBB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D922537430C964F700D8DCBB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D922537930C964F800D8DCBB /* OneTab Local Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "OneTab Local Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D922537E30C964F800D8DCBB /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		D922538030C964F800D8DCBB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D922538B30C964F800D8DCBB /* onetab.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = onetab.js; path = ../../../web/onetab.js; sourceTree = "<group>"; };
+		D922538C30C964F800D8DCBB /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../web/background.js; sourceTree = "<group>"; };
+		D922538D30C964F800D8DCBB /* onetab.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = onetab.css; path = ../../../web/onetab.css; sourceTree = "<group>"; };
+		D922538E30C964F800D8DCBB /* onetab.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = onetab.html; path = ../../../web/onetab.html; sourceTree = "<group>"; };
+		D922538F30C964F800D8DCBB /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../web/icons; sourceTree = "<group>"; };
+		D922539030C964F800D8DCBB /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../web/manifest.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D922535B30C964F700D8DCBB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		D922537630C964F800D8DCBB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D922535530C964F700D8DCBB = {
+			isa = PBXGroup;
+			children = (
+				D922536030C964F700D8DCBB /* OneTab Local */,
+				D922537D30C964F800D8DCBB /* OneTab Local Extension */,
+				D922535F30C964F700D8DCBB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D922535F30C964F700D8DCBB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D922535E30C964F700D8DCBB /* OneTab Local.app */,
+				D922537930C964F800D8DCBB /* OneTab Local Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D922536030C964F700D8DCBB /* OneTab Local */ = {
+			isa = PBXGroup;
+			children = (
+				D922536130C964F700D8DCBB /* AppDelegate.swift */,
+				D922536D30C964F700D8DCBB /* ViewController.swift */,
+				D922536F30C964F700D8DCBB /* Main.storyboard */,
+				D922537230C964F700D8DCBB /* Assets.xcassets */,
+				D922537430C964F700D8DCBB /* Info.plist */,
+				D922536330C964F700D8DCBB /* Resources */,
+			);
+			path = "OneTab Local";
+			sourceTree = "<group>";
+		};
+		D922536330C964F700D8DCBB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D922536430C964F700D8DCBB /* Main.html */,
+				D922536730C964F700D8DCBB /* Icon.png */,
+				D922536930C964F700D8DCBB /* Style.css */,
+				D922536B30C964F700D8DCBB /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D922537D30C964F800D8DCBB /* OneTab Local Extension */ = {
+			isa = PBXGroup;
+			children = (
+				D922538A30C964F800D8DCBB /* Resources */,
+				D922537E30C964F800D8DCBB /* SafariWebExtensionHandler.swift */,
+				D922538030C964F800D8DCBB /* Info.plist */,
+			);
+			path = "OneTab Local Extension";
+			sourceTree = "<group>";
+		};
+		D922538A30C964F800D8DCBB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D922538B30C964F800D8DCBB /* onetab.js */,
+				D922538C30C964F800D8DCBB /* background.js */,
+				D922538D30C964F800D8DCBB /* onetab.css */,
+				D922538E30C964F800D8DCBB /* onetab.html */,
+				D922538F30C964F800D8DCBB /* icons */,
+				D922539030C964F800D8DCBB /* manifest.json */,
+			);
+			name = Resources;
+			path = "OneTab Local Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D922535D30C964F700D8DCBB /* OneTab Local */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D922538730C964F800D8DCBB /* Build configuration list for PBXNativeTarget "OneTab Local" */;
+			buildPhases = (
+				D922535A30C964F700D8DCBB /* Sources */,
+				D922535B30C964F700D8DCBB /* Frameworks */,
+				D922535C30C964F700D8DCBB /* Resources */,
+				D922538630C964F800D8DCBB /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D922537C30C964F800D8DCBB /* PBXTargetDependency */,
+			);
+			name = "OneTab Local";
+			productName = "OneTab Local";
+			productReference = D922535E30C964F700D8DCBB /* OneTab Local.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D922537830C964F800D8DCBB /* OneTab Local Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D922538330C964F800D8DCBB /* Build configuration list for PBXNativeTarget "OneTab Local Extension" */;
+			buildPhases = (
+				D922537530C964F800D8DCBB /* Sources */,
+				D922537630C964F800D8DCBB /* Frameworks */,
+				D922537730C964F800D8DCBB /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "OneTab Local Extension";
+			productName = "OneTab Local Extension";
+			productReference = D922537930C964F800D8DCBB /* OneTab Local Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D922535630C964F700D8DCBB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D922535D30C964F700D8DCBB = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					D922537830C964F800D8DCBB = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = D922535930C964F700D8DCBB /* Build configuration list for PBXProject "OneTab Local" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D922535530C964F700D8DCBB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D922535F30C964F700D8DCBB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D922535D30C964F700D8DCBB /* OneTab Local */,
+				D922537830C964F800D8DCBB /* OneTab Local Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D922535C30C964F700D8DCBB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				D922536830C964F700D8DCBB /* Icon.png in Resources */,
+				D922537130C964F700D8DCBB /* Main.storyboard in Resources */,
+				D922536C30C964F700D8DCBB /* Script.js in Resources */,
+				D922536630C964F700D8DCBB /* Main.html in Resources */,
+				D922537330C964F700D8DCBB /* Assets.xcassets in Resources */,
+				D922536A30C964F700D8DCBB /* Style.css in Resources */,
+			);
+		};
+		D922537730C964F800D8DCBB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				D922539230C964F800D8DCBB /* background.js in Resources */,
+				D922539330C964F800D8DCBB /* onetab.css in Resources */,
+				D922539130C964F800D8DCBB /* onetab.js in Resources */,
+				D922539530C964F800D8DCBB /* icons in Resources */,
+				D922539630C964F800D8DCBB /* manifest.json in Resources */,
+				D922539430C964F800D8DCBB /* onetab.html in Resources */,
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D922535A30C964F700D8DCBB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				D922536E30C964F700D8DCBB /* ViewController.swift in Sources */,
+				D922536230C964F700D8DCBB /* AppDelegate.swift in Sources */,
+			);
+		};
+		D922537530C964F800D8DCBB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				D922537F30C964F800D8DCBB /* SafariWebExtensionHandler.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D922537C30C964F800D8DCBB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D922537830C964F800D8DCBB /* OneTab Local Extension */;
+			targetProxy = D922537B30C964F800D8DCBB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		D922536430C964F700D8DCBB /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D922536530C964F700D8DCBB /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		D922536F30C964F700D8DCBB /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D922537030C964F700D8DCBB /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		D922538130C964F800D8DCBB /* Debug configuration for PBXProject "OneTab Local" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D922538230C964F800D8DCBB /* Release configuration for PBXProject "OneTab Local" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		D922538430C964F800D8DCBB /* Debug configuration for PBXNativeTarget "OneTab Local Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OneTab Local Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "OneTab Local Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.local.OneTab-Local.Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D922538530C964F800D8DCBB /* Release configuration for PBXNativeTarget "OneTab Local Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OneTab Local Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "OneTab Local Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.local.OneTab-Local.Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D922538830C964F800D8DCBB /* Debug configuration for PBXNativeTarget "OneTab Local" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OneTab Local/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "OneTab Local";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.local.OneTab-Local";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D922538930C964F800D8DCBB /* Release configuration for PBXNativeTarget "OneTab Local" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OneTab Local/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "OneTab Local";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.local.OneTab-Local";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D922535930C964F700D8DCBB /* Build configuration list for PBXProject "OneTab Local" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D922538130C964F800D8DCBB /* Debug configuration for PBXProject "OneTab Local" */,
+				D922538230C964F800D8DCBB /* Release configuration for PBXProject "OneTab Local" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		D922538330C964F800D8DCBB /* Build configuration list for PBXNativeTarget "OneTab Local Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D922538430C964F800D8DCBB /* Debug configuration for PBXNativeTarget "OneTab Local Extension" */,
+				D922538530C964F800D8DCBB /* Release configuration for PBXNativeTarget "OneTab Local Extension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		D922538730C964F800D8DCBB /* Build configuration list for PBXNativeTarget "OneTab Local" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D922538830C964F800D8DCBB /* Debug configuration for PBXNativeTarget "OneTab Local" */,
+				D922538930C964F800D8DCBB /* Release configuration for PBXNativeTarget "OneTab Local" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D922535630C964F700D8DCBB /* Project object */;
+	validationLevel = 1;
+}

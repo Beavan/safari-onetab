@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OneTab Local</title>
+  <link rel="stylesheet" href="onetab.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>OneTab Local</h1>
+        <span class="stats" id="stats">加载中...</span>
+      </div>
+      <div class="toolbar">
+        <button class="primary" id="btnCollect">收纳当前窗口</button>
+        <button id="btnCollectAll">收纳所有窗口</button>
+        <button id="btnImport">导入链接</button>
+        <button id="btnExport">复制 Markdown</button>
+        <button id="btnBackup">导出备份</button>
+      </div>
+    </header>
+    <div class="search-row">
+      <input type="search" id="search" placeholder="搜索已收纳的标签页标题、网址或分组名..." />
+    </div>
+    <main id="list"></main>
+  </div>
+
+  <dialog id="importDlg">
+    <h3 style="margin:0 0 10px">批量导入链接</h3>
+    <textarea id="importText" rows="8" placeholder="每行一个 URL（也支持 Markdown 链接、URL | 标题，或直接粘贴导出的 JSON 备份）"></textarea>
+    <div class="dlg-actions">
+      <button id="importCancel">取消</button>
+      <button class="primary" id="importSubmit">导入</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="onetab.js"></script>
+</body>
+</html>
